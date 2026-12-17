@@ -1,16 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mi App del Tiempo</title>
+    <title>Mi App del Tiempo · Héctor Martín</title>
+    <meta
+      name="description"
+      content="Consulta el tiempo actual de cualquier ciudad. Proyecto con JavaScript y la API de OpenWeatherMap."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!--
+      Aplica el tema guardado ANTES de pintar (evita el parpadeo claro → oscuro)
+      y pone la clase "js" en <html>. Igual que en mi-landing.
+      La clave "tema" de localStorage debe coincidir con la de script.js.
+    -->
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        const tema = localStorage.getItem("tema");
+        if (tema) document.documentElement.dataset.theme = tema;
+      } catch (e) {}
+    </script>
+
     <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <h1>Mi App del Tiempo</h1>
-    <p id="previsionMeteorologica"></p>
-    <input type="text" id="inputCiudad" placeholder="Escribe una ciudad" />
-    <button id="botonBuscar">Buscar</button>
     <script type="module" src="script.js"></script>
+  </head>
+
+  <!-- "waves": ondas de fondo fijas, el motivo visual de mi-landing -->
+  <body class="waves flex min-h-dvh flex-col">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- Header "cristal" fijo, como en mi-landing -->
+    <header
+      class="sticky top-0 z-50 flex min-h-[4.25rem] items-center gap-4 border-b border-line bg-bg/85 px-(--pad-x) backdrop-blur-[10px]"
+    >
+      <a
+        href="/"
+        class="mr-auto font-serif text-[1.25rem] text-text no-underline"
+        >Mi App del Tiempo</a
+      >
+      <!-- "theme-toggle" es el gancho de script.js. Solo visible con JS. -->
+      <button
+        class="theme-toggle hidden h-10 w-10 cursor-pointer place-items-center rounded border border-line bg-transparent p-0 font-sans text-[0.95rem] leading-[inherit] text-text js:inline-grid"
+        type="button"
+        aria-label="Cambiar a modo oscuro"
+      >
+        ☾
+      </button>
+    </header>
+
+    <main id="contenido" class="flex-1 px-(--pad-x) py-[clamp(3rem,8vw,6rem)]">
+      <p
+        class="mt-0 mb-5 text-[0.8rem] font-semibold tracking-[0.12em] text-accent-text uppercase"
+      >
+        JavaScript · API de OpenWeatherMap
+      </p>
+      <h1 class="mt-0 mb-6">¿Qué tiempo hace hoy?</h1>
+      <p class="mt-0 mb-10 text-[1.1rem] text-text-muted">
+        Escribe una ciudad y te muestro la temperatura, el cielo y la humedad en
+        este momento.
+      </p>
+
+      <form id="formBuscar" class="flex flex-col gap-3 md:flex-row" novalidate>
+        <label for="inputCiudad" class="sr-only">Ciudad</label>
+        <input
+          type="text"
+          id="inputCiudad"
+          name="ciudad"
+          placeholder="Escribe una ciudad"
+          autocomplete="address-level2"
+          class="min-h-[3.1rem] flex-1 rounded border border-line bg-surface px-4 font-sans text-text placeholder:text-text-muted"
+        />
+        <button id="botonBuscar" type="submit" class="btn">Buscar</button>
+      </form>
+
+      <!-- Resultado. aria-live: los lectores de pantalla leen el contenido al cambiar. -->
+      <div id="previsionMeteorologica" class="mt-10" aria-live="polite"></div>
+    </main>
+
+    <footer class="px-(--pad-x) py-8 text-[0.85rem] text-text-muted">
+      <p class="m-0">
+        © 2026
+        <a href="https://hectormargar.github.io/mi-landing/">Héctor Martín</a> ·
+        Datos de
+        <a href="https://openweathermap.org/">OpenWeatherMap</a>
+      </p>
+    </footer>
   </body>
 </html>
