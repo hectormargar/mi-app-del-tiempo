@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Claves y secretos
+*API Key*.txt
+.env
+.env.*
+
+# Dependencias / builds
+node_modules/
+dist/
+
+# Archivos comprimidos (duplicado del material del curso)
+*.zip
+
+# Plantilla de variables de entorno (sí se sube)
+!.env.example
